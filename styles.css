@@ -1735,3 +1735,82 @@ section > * {
   }
 }
   
+
+/* Two-service layout (Nov 2026) */
+.hero-proof {
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  color: var(--light-text);
+}
+
+.service-block .service-oneliner {
+  font-weight: 600;
+  color: var(--secondary-color);
+  flex-grow: 0;
+  margin-bottom: 1rem;
+}
+
+.service-block .service-subhead {
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  flex-grow: 0;
+}
+
+.service-steps {
+  padding-left: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.service-steps li {
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+.service-block .service-pricing {
+  flex-grow: 0;
+  font-size: 1rem;
+  background: var(--tag-bg);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+}
+
+.service-cta {
+  align-self: flex-start;
+  margin-top: auto;
+  text-decoration: none;
+}
+
+.form-group select {
+  padding: 0.9rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(31, 41, 55, 0.15);
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text-color);
+  background: white;
+}
+
+.form-group select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(0, 128, 128, 0.15);
+}
+
+.service-list + .service-pricing {
+  margin-top: 1rem;
+}
+
+#work .case-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 768px) {
+  #work .case-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.founder-highlight a {
+  color: var(--primary-color);
+  font-weight: 600;
+}

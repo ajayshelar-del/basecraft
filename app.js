@@ -54,6 +54,8 @@ if (contactForm) {
     const name = document.getElementById('name').value.trim();
     const email = document.getElementById('email').value.trim();
     const message = document.getElementById('message').value.trim();
+    const intentField = document.getElementById('intent');
+    const intent = intentField ? intentField.value : 'General inquiry';
 
     if (!name || !email || !message) {
       updateFormStatus('Please complete all required fields before submitting the form.', 'error');
@@ -67,20 +69,20 @@ if (contactForm) {
     }
 
     if (name && email && message) {
-      console.log('Consultation request prepared', { name, email, message });
-
+      
       updateFormStatus('Opening your email client so you can send the details…', 'success');
 
       const mailtoBody = [
         `Name: ${name}`,
         `Email: ${email}`,
+        `Looking to: ${intent}`,
         'Privacy consent: Yes',
         '',
-        'Project Details:',
+        'Details:',
         message
       ].join('\n');
 
-      const mailtoLink = `mailto:ajay.shelar@basecraft.in?subject=${encodeURIComponent('Consultation request from ' + name)}&body=${encodeURIComponent(mailtoBody)}`;
+      const mailtoLink = `mailto:ajay.shelar@basecraft.in?subject=${encodeURIComponent(intent + ' - inquiry from ' + name)}&body=${encodeURIComponent(mailtoBody)}`;
       window.location.href = mailtoLink;
 
       contactForm.reset();
@@ -90,4 +92,9 @@ if (contactForm) {
       }, 1500);
     }
   });
+}
+
+const yearEl = document.getElementById('year');
+if (yearEl) {
+  yearEl.textContent = String(new Date().getFullYear());
 }
