@@ -88,7 +88,7 @@ if (contactForm) {
       contactForm.reset();
 
       setTimeout(() => {
-        updateFormStatus('If your email client did not open, reach us at ajay.shelar@basecraft.in or WhatsApp +91 89289 94960.', 'success');
+        updateFormStatus('If your email client did not open, reach us at ajay.shelar@basecraft.in.', 'success');
       }, 1500);
     }
   });
